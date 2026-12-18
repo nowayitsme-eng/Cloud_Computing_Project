@@ -1,6 +1,7 @@
 # Live demonstration runbook (Deliverable 3, section 3.1)
 
 About 20 minutes. Everything runs on the presenter's laptop (kind cluster); see `how-to-run.md` for setup.
+**Step-by-step checklist for the day, with commands, waits and timings: [`demo-day.md`](demo-day.md).**
 Times in the demo are **simulated** unless said otherwise: 5 s of wall time = 1 simulated minute (12x).
 
 ## Before the session (15 min)

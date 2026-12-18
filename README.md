@@ -67,7 +67,7 @@ small pods, 2-3 repetitions per scenario (1 for the surge-day hold variant). See
 
 | Brief section | Where |
 |---|---|
-| 3.1 Working system | `docs/demo.md` (live runbook), `docs/architecture.md` (components, design differences), `docs/slides/` (demo slides, PDF copy), `results/screenshots/` (Grafana during recorded runs), `docs/qa.md` (likely questions) |
+| 3.1 Working system | `docs/demo.md` (live runbook), `docs/architecture.md` (components, design differences), `docs/slides/` (demo slides, PDF copy), `results/screenshots/` (Grafana during recorded runs), `docs/qa.md` (likely questions), `docs/demo-day.md` (demo-day checklist) |
 | 3.2 Deployment and resources | `docs/resources.md`, `results/platform_usage.md`, `docs/how-to-run.md` |
 | 3.3 Low / Normal / Peak experiment | `results/levels_table.md`, `results/levels_per_run.csv`, `docs/elasticity.md` (write-up), `results/screenshots/surge_day_predictive.png` (scale-up and release) |
 | 3.4 Operational scenarios | `results/ops/` (rolling update 0.2 -> 0.3 and rollback: 2 of 16,705 requests failed; control-plane restart: 0 failed; node drain: 1 failed, all pods ready again in 13.5 s), `docs/operations.md` (write-up) |
