@@ -50,4 +50,8 @@ predictive buys reliability, not savings, against a reactive autoscaler.
 ## If something breaks
 * App not reachable: `kubectl -n demo get pods`; `kubectl -n demo rollout restart deploy/webapp`.
 * Grafana empty: check the time range; Prometheus at http://localhost:30090.
+* Laptop restarted (Colima does not start by itself): `colima start`, then wait about 3 minutes until
+  `kubectl get pods -A | grep -v Running` shows only the header and `kubectl top nodes` answers. The cluster,
+  images and Grafana come back unchanged; the control plane is configured again by the first run. Tested
+  on 18 Dec after an unplanned restart: `demo_predictive` then had 0 failed requests and p95 58 ms.
 * Cluster gone: fall back to the recorded figures; do not rebuild during the demo (about 10 minutes).
