@@ -1,0 +1,39 @@
+Name:                                                  webapp
+Namespace:                                             demo
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Fri, 18 Dec 2026 10:10:25 +0500
+Reference:                                             Deployment/webapp
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  49% (98m) / 50%
+Min replicas:                                          1
+Max replicas:                                          14
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 5 seconds
+  Scale Down:
+    Stabilization Window: 25 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 50  Period: 10 seconds
+Deployment pods:       9 current / 9 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       5m10s (x3 over 5m20s)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  5m10s (x3 over 5m20s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             5m (x2 over 6m)        horizontal-pod-autoscaler  New size: 1; reason: All metrics below target
+  Normal   SuccessfulRescale             4m50s (x2 over 5m35s)  horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             4m5s                   horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             3m20s                  horizontal-pod-autoscaler  New size: 7; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             100s                   horizontal-pod-autoscaler  New size: 9; reason: cpu resource utilization (percentage of request) above target

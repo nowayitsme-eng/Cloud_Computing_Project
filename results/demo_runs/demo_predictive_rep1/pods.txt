@@ -1,0 +1,10 @@
+NAME                     READY   STATUS    RESTARTS        AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+webapp-6c79bf7d6-dt9w9   1/1     Running   0               5m8s    10.244.2.6    predictscale-worker    <none>           <none>
+webapp-6c79bf7d6-g226q   1/1     Running   0               5m28s   10.244.2.3    predictscale-worker    <none>           <none>
+webapp-6c79bf7d6-hjpmd   1/1     Running   0               4m53s   10.244.2.7    predictscale-worker    <none>           <none>
+webapp-6c79bf7d6-j8f5d   1/1     Running   1 (7m53s ago)   17h     10.244.1.8    predictscale-worker2   <none>           <none>
+webapp-6c79bf7d6-jmgdn   1/1     Running   0               5m18s   10.244.2.4    predictscale-worker    <none>           <none>
+webapp-6c79bf7d6-khpmr   1/1     Running   0               5m3s    10.244.1.13   predictscale-worker2   <none>           <none>
+webapp-6c79bf7d6-l7kmj   1/1     Running   1 (7m53s ago)   17h     10.244.1.9    predictscale-worker2   <none>           <none>
+webapp-6c79bf7d6-rl5qd   1/1     Running   1 (7m53s ago)   17h     10.244.1.12   predictscale-worker2   <none>           <none>
+webapp-6c79bf7d6-tdj57   1/1     Running   0               5m13s   10.244.2.5    predictscale-worker    <none>           <none>
