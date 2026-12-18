@@ -8,6 +8,7 @@ Times in the demo are **simulated** unless said otherwise: 5 s of wall time = 1 
 colima start && kubectl get nodes                       # 3 nodes Ready
 kubectl get pods -A | grep -v Running                    # nothing but the header
 kubectl -n predictscale scale deploy/agent --replicas=0
+kubectl apply -k k8s/monitoring/dashboards              # dashboard ConfigMap; safe to repeat
 open http://localhost:30300/d/predictscale               # Grafana (admin / predictscale), time range "Last 15 minutes"
 .venv/bin/python -m pytest -q tests                      # all green
 ```
@@ -49,7 +50,8 @@ predictive buys reliability, not savings, against a reactive autoscaler.
 
 ## If something breaks
 * App not reachable: `kubectl -n demo get pods`; `kubectl -n demo rollout restart deploy/webapp`.
-* Grafana empty: check the time range; Prometheus at http://localhost:30090.
+* Grafana empty: check the time range; Prometheus at http://localhost:30090. "Dashboard not found": run
+  `kubectl apply -k k8s/monitoring/dashboards` and wait about a minute for the sidecar to load it.
 * Laptop restarted (Colima does not start by itself): `colima start`, then wait about 3 minutes until
   `kubectl get pods -A | grep -v Running` shows only the header and `kubectl top nodes` answers. The cluster,
   images and Grafana come back unchanged; the control plane is configured again by the first run. Tested
