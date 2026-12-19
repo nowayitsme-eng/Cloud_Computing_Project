@@ -23,6 +23,8 @@ kubectl apply -k k8s/monitoring/dashboards         # PredictScale dashboard
 docker build -t predictscale/app:0.2 app
 docker build -f Dockerfile.platform -t predictscale/platform:0.5 .
 kind load docker-image predictscale/app:0.2 predictscale/platform:0.5 --name predictscale
+docker build -t predictscale/app:0.3 --build-arg APP_VERSION=0.3 app   # for the software-update scenario
+kind load docker-image predictscale/app:0.3 --name predictscale
 kubectl apply -f k8s/app.yaml -f k8s/hpa-reactive.yaml -f k8s/predictscale.yaml
 kubectl -n predictscale scale deploy/agent --replicas=0   # the runner starts it when needed
 ```
